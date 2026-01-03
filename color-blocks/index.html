@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Blocks - Combo Blast</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Game Container -->
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="goHome()">← Back</button>
+            <div class="score-container">
+                <div class="label">Score</div>
+                <div id="score" class="value">0</div>
+            </div>
+            <div class="level-container">
+                <div class="label">Level</div>
+                <div id="level" class="value">1</div>
+            </div>
+            <div class="combo-container">
+                <div class="label">Combo</div>
+                <div id="combo" class="value">x1</div>
+            </div>
+            <div class="moves-container">
+                <div class="label">Moves</div>
+                <div id="moves" class="value">30</div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-container">
+            <canvas id="gameBoard"></canvas>
+            
+            <!-- Particles Container -->
+            <div id="particles"></div>
+            
+            <!-- Combo Text Animation -->
+            <div id="comboText" class="combo-text hidden"></div>
+        </div>
+
+        <!-- Selected Blocks Display -->
+        <div class="selected-info">
+            <div id="selectedCount">Select 2+ blocks</div>
+            <button id="clearBtn" class="clear-btn" onclick="removeSelectedBlocks()">
+                💣 Clear Selected
+            </button>
+        </div>
+
+        <!-- Power-ups -->
+        <div class="powerups-container">
+            <button class="powerup-btn" onclick="usePowerup('bomb')" id="bombBtn">
+                <span class="powerup-icon">💣</span>
+                <span class="powerup-count" id="bombCount">3</span>
+            </button>
+            <button class="powerup-btn" onclick="usePowerup('shuffle')" id="shuffleBtn">
+                <span class="powerup-icon">🔄</span>
+                <span class="powerup-count" id="shuffleCount">2</span>
+            </button>
+            <button class="powerup-btn" onclick="usePowerup('rainbow')" id="rainbowBtn">
+                <span class="powerup-icon">🌈</span>
+                <span class="powerup-count" id="rainbowCount">1</span>
+            </button>
+        </div>
+
+        <!-- Target Score -->
+        <div class="target-container">
+            <div class="target-label">
+                <span>Target: <strong id="target">1000</strong></span>
+                <span class="level-indicator">⭐ Level <span id="levelIndicator">1</span></span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+        </div>
+
+        <!-- Best Streak Display -->
+        <div class="streak-display" id="streakDisplay">
+            🔥 Best Streak: <span id="bestStreak">0</span>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" class="modal hidden">
+        <div class="modal-content">
+            <h1 id="gameOverTitle">Level Complete! 🎉</h1>
+            <div class="stars" id="stars"></div>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Score</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Best Combo</span>
+                    <span class="stat-value" id="bestCombo">x1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Best Streak</span>
+                    <span class="stat-value" id="finalStreak">0</span>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn-large" onclick="nextLevel()" id="nextLevelBtn">Next Level →</button>
+                <button class="btn-secondary" onclick="restartGame()">🔄 Restart</button>
+                <button class="btn-secondary" onclick="goHome()">🏠 Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div id="tutorial" class="modal">
+        <div class="modal-content tutorial-content">
+            <h1>🎮 How to Play</h1>
+            <div class="tutorial-steps">
+                <div class="tutorial-step">
+                    <div class="step-number">1</div>
+                    <p>Click blocks of the same color</p>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">2</div>
+                    <p>Select 2+ connected blocks</p>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">3</div>
+                    <p>Click "Clear" or double-tap to remove</p>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">4</div>
+                    <p>5+ blocks = Combo boost! 🔥</p>
+                </div>
+            </div>
+            <div class="powerup-info">
+                <h3>Power-ups:</h3>
+                <p>💣 Bomb - Remove any block</p>
+                <p>🔄 Shuffle - Rearrange board</p>
+                <p>🌈 Rainbow - Remove all of one color</p>
+            </div>
+            <button class="btn-large" onclick="closeTutorial()">Let's Play!</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

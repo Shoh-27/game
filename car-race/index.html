@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Race - Turbo Speed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="mainMenu" class="modal">
+        <div class="modal-content menu-content">
+            <h1 class="game-logo">🏎️ CAR RACE</h1>
+            <p class="game-subtitle">Ultimate Racing Experience</p>
+            
+            <!-- Player Stats -->
+            <div class="player-stats">
+                <div class="stat-box">
+                    <span class="stat-icon">🪙</span>
+                    <span class="stat-value" id="totalCoins">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-value" id="totalRaces">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="totalCars">1</span>
+                </div>
+            </div>
+            
+            <!-- Menu Buttons -->
+            <div class="menu-buttons">
+                <button class="menu-btn primary-btn" onclick="showModeSelect()">
+                    <span class="btn-icon">🏁</span>
+                    <span class="btn-text">PLAY</span>
+                </button>
+                <button class="menu-btn" onclick="showGarage()">
+                    <span class="btn-icon">🚗</span>
+                    <span class="btn-text">GARAGE</span>
+                </button>
+                <button class="menu-btn" onclick="showShop()">
+                    <span class="btn-icon">🛒</span>
+                    <span class="btn-text">SHOP</span>
+                </button>
+                <button class="menu-btn" onclick="showRecords()">
+                    <span class="btn-icon">📊</span>
+                    <span class="btn-text">RECORDS</span>
+                </button>
+                <button class="menu-btn" onclick="goHome()">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">EXIT</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div id="modeSelect" class="modal hidden">
+        <div class="modal-content">
+            <button class="back-modal-btn" onclick="backToMenu()">← Back</button>
+            <h2 class="modal-title">Select Game Mode</h2>
+            
+            <div class="mode-grid">
+                <!-- Classic Mode -->
+                <div class="mode-card" onclick="selectMode('classic')">
+                    <div class="mode-icon">🏁</div>
+                    <h3>Classic Race</h3>
+                    <p>Endless racing, dodge traffic</p>
+                    <div class="mode-stats">
+                        <span>🪙 Coins: YES</span>
+                        <span>⚡ Difficulty: Normal</span>
+                    </div>
+                </div>
+                
+                <!-- Police Chase -->
+                <div class="mode-card" onclick="selectMode('police')">
+                    <div class="mode-icon">🚓</div>
+                    <h3>Police Chase</h3>
+                    <p>Escape from the cops!</p>
+                    <div class="mode-stats">
+                        <span>🪙 Coins: 2x</span>
+                        <span>⚡ Difficulty: Hard</span>
+                    </div>
+                </div>
+                
+                <!-- Time Trial -->
+                <div class="mode-card" onclick="selectMode('time')">
+                    <div class="mode-icon">⏱️</div>
+                    <h3>Time Trial</h3>
+                    <p>Race against the clock</p>
+                    <div class="mode-stats">
+                        <span>🪙 Coins: 1.5x</span>
+                        <span>⚡ Difficulty: Medium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Garage -->
+    <div id="garage" class="modal hidden">
+        <div class="modal-content garage-content">
+            <button class="back-modal-btn" onclick="backToMenu()">← Back</button>
+            <h2 class="modal-title">🚗 Your Garage</h2>
+            
+            <div class="current-car-display">
+                <h3>Current Car</h3>
+                <div id="currentCarPreview" class="car-preview-large"></div>
+                <div id="currentCarName" class="car-name">Red Racer</div>
+                <div id="currentCarStats" class="car-stats-display"></div>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0;">Your Collection</h3>
+            <div id="garageGrid" class="car-grid"></div>
+        </div>
+    </div>
+
+    <!-- Shop -->
+    <div id="shop" class="modal hidden">
+        <div class="modal-content shop-content">
+            <button class="back-modal-btn" onclick="backToMenu()">← Back</button>
+            <h2 class="modal-title">🛒 Car Shop</h2>
+            
+            <div class="shop-balance">
+                <span class="balance-label">Your Balance:</span>
+                <span class="balance-amount">🪙 <span id="shopCoins">0</span></span>
+            </div>
+            
+            <div id="shopGrid" class="car-grid"></div>
+        </div>
+    </div>
+
+    <!-- Records -->
+    <div id="records" class="modal hidden">
+        <div class="modal-content records-content">
+            <button class="back-modal-btn" onclick="backToMenu()">← Back</button>
+            <h2 class="modal-title">📊 Records & Achievements</h2>
+            
+            <div class="records-tabs">
+                <button class="tab-btn active" onclick="showRecordsTab('stats')">Statistics</button>
+                <button class="tab-btn" onclick="showRecordsTab('achievements')">Achievements</button>
+            </div>
+            
+            <!-- Statistics Tab -->
+            <div id="statsTab" class="tab-content">
+                <div class="records-grid">
+                    <div class="record-card">
+                        <div class="record-icon">🏆</div>
+                        <div class="record-label">Best Score</div>
+                        <div class="record-value" id="bestScore">0</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-icon">🛣️</div>
+                        <div class="record-label">Longest Distance</div>
+                        <div class="record-value" id="bestDistance">0m</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-icon">🪙</div>
+                        <div class="record-label">Total Coins</div>
+                        <div class="record-value" id="totalCoinsRecord">0</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-icon">⚡</div>
+                        <div class="record-label">Max Speed</div>
+                        <div class="record-value" id="maxSpeedRecord">0</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-icon">🚗</div>
+                        <div class="record-label">Cars Dodged</div>
+                        <div class="record-value" id="totalCarsDodged">0</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-icon">🎮</div>
+                        <div class="record-label">Games Played</div>
+                        <div class="record-value" id="gamesPlayed">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements Tab -->
+            <div id="achievementsTab" class="tab-content hidden">
+                <div id="achievementsList" class="achievements-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="game-container hidden">
+        <!-- Header -->
+        <div class="header">
+            <button class="pause-btn" onclick="pauseGame()">⏸️</button>
+            <div class="score-container">
+                <div class="label">Score</div>
+                <div id="score" class="value">0</div>
+            </div>
+            <div class="distance-container">
+                <div class="label">Distance</div>
+                <div id="distance" class="value">0m</div>
+            </div>
+            <div class="coins-container">
+                <div class="label">Coins</div>
+                <div id="coins" class="value">0</div>
+            </div>
+            <div class="speed-container">
+                <div class="label">Speed</div>
+                <div id="speed" class="value">0</div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Mode specific indicators -->
+            <div id="modeIndicator" class="mode-indicator"></div>
+            
+            <!-- Timer for time trial -->
+            <div id="timeDisplay" class="time-display hidden">
+                <span class="time-icon">⏱️</span>
+                <span id="timeValue">60</span>
+            </div>
+            
+            <!-- Police indicator -->
+            <div id="policeWarning" class="police-warning hidden">
+                <span class="warning-text">🚓 POLICE CHASE!</span>
+            </div>
+            
+            <!-- Speed boost indicator -->
+            <div id="boostIndicator" class="boost-indicator hidden">
+                <div class="boost-bar">
+                    <div id="boostFill" class="boost-fill"></div>
+                </div>
+                <div class="boost-text">🚀 BOOST!</div>
+            </div>
+            
+            <!-- Particles -->
+            <div id="particles"></div>
+        </div>
+
+        <!-- Controls Info -->
+        <div class="controls-info">
+            <div class="control-item">
+                <span class="control-icon">⬅️</span>
+                <span class="control-text">Left</span>
+            </div>
+            <div class="control-item">
+                <span class="control-icon">➡️</span>
+                <span class="control-text">Right</span>
+            </div>
+            <div class="control-item">
+                <span class="control-icon">🚀</span>
+                <span class="control-text">Boost</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="modal hidden">
+        <div class="modal-content pause-content">
+            <h2>⏸️ Paused</h2>
+            <div class="button-group">
+                <button class="btn-large" onclick="resumeGame()">▶️ Resume</button>
+                <button class="btn-secondary" onclick="restartFromPause()">🔄 Restart</button>
+                <button class="btn-secondary" onclick="quitToMenu()">🏠 Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" class="modal hidden">
+        <div class="modal-content">
+            <h1 id="gameOverTitle">Game Over! 🏁</h1>
+            
+            <!-- Results -->
+            <div class="game-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="finalScore">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛣️</div>
+                    <div class="stat-label">Distance</div>
+                    <div class="stat-value" id="finalDistance">0m</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🪙</div>
+                    <div class="stat-label">Coins</div>
+                    <div class="stat-value gold" id="finalCoins">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-label">Max Speed</div>
+                    <div class="stat-value" id="maxSpeed">0</div>
+                </div>
+            </div>
+            
+            <!-- Rewards -->
+            <div id="rewardsSection" class="rewards-section">
+                <h3>💰 Rewards</h3>
+                <div class="reward-item">
+                    <span>Coins Earned:</span>
+                    <span class="reward-value" id="coinsEarned">+0 🪙</span>
+                </div>
+            </div>
+            
+            <!-- New Records -->
+            <div id="newRecords" class="new-records"></div>
+            
+            <!-- New Achievements -->
+            <div id="newAchievements" class="new-achievements"></div>
+            
+            <div class="button-group">
+                <button class="btn-large" onclick="restartGame()">🔄 Play Again</button>
+                <button class="btn-secondary" onclick="backToMenu()">🏠 Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

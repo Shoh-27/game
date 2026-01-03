@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hub - Play Amazing Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎮 GAME HUB</h1>
+            <p class="tagline">Choose Your Adventure</p>
+        </div>
+    </header>
+
+    <!-- Games Grid -->
+    <main class="main-content">
+        <div class="container">
+            <div class="games-grid">
+                
+                <!-- Knife Hit Game -->
+                <div class="game-card" data-game="knife">
+                    <div class="game-icon">🔪</div>
+                    <h2 class="game-title">Knife Hit</h2>
+                    <p class="game-description">Throw knives at rotating targets. Hit apples for bonus points!</p>
+                    <div class="game-stats">
+                        <span class="stat">⭐ Skill</span>
+                        <span class="stat">🎯 Precision</span>
+                    </div>
+                    <button class="play-btn" onclick="playGame('knife')">
+                        <span>PLAY NOW</span>
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+
+                <!-- Color Blocks Game -->
+                <div class="game-card" data-game="color-blocks">
+                    <div class="game-icon">🎨</div>
+                    <h2 class="game-title">Color Blocks</h2>
+                    <p class="game-description">Match colorful blocks and create combos. Clear the board!</p>
+                    <div class="game-stats">
+                        <span class="stat">🧩 Puzzle</span>
+                        <span class="stat">💥 Combo</span>
+                    </div>
+                    <button class="play-btn" onclick="playGame('color-blocks')">
+                        <span>PLAY NOW</span>
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+
+                <!-- Car Race Game -->
+                <div class="game-card" data-game="car-race">
+                    <div class="game-icon">🏎️</div>
+                    <h2 class="game-title">Car Race</h2>
+                    <p class="game-description">Race through traffic! Dodge cars and collect coins!</p>
+                    <div class="game-stats">
+                        <span class="stat">🏁 Racing</span>
+                        <span class="stat">⚡ Fast</span>
+                    </div>
+                    <button class="play-btn" onclick="playGame('car-race')">
+                        <span>PLAY NOW</span>
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Game Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
